@@ -1,0 +1,500 @@
+/* ========================
+   GLOBAL RESET & VARIABLES
+======================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --navy: #001f5b;
+    --gold: #D4AF37;
+    --light-blue: #E8EFF9;
+    --white: #ffffff;
+    --text: #1a1a2e;
+    --muted: #555;
+    --success: #1b5e20;
+    --radius: 14px;
+    --shadow: 0 8px 24px rgba(0, 0, 0, 0.09);
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: #f4f6fb;
+    color: var(--text);
+}
+
+.container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 0 20px 60px;
+}
+
+/* ========================
+   HEADER
+======================== */
+header {
+    background: linear-gradient(140deg, #001240, #003399);
+    color: white;
+    padding: 50px 40px 40px;
+    border-radius: 0 0 36px 36px;
+    margin-bottom: 50px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+}
+
+.header-inner {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    max-width: 1000px;
+    margin: 0 auto 30px;
+    flex-wrap: wrap;
+    justify-content: center;
+    text-align: center;
+}
+
+.logo-udg {
+    width: 110px;
+    height: 110px;
+    object-fit: contain;
+    filter: drop-shadow(0 2px 8px rgba(255, 255, 255, 0.4));
+    flex-shrink: 0;
+}
+
+.header-text {
+    text-align: left;
+}
+
+.univ-name {
+    font-size: 1rem;
+    font-weight: 600;
+    opacity: 0.85;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.campus-name {
+    font-size: 0.9rem;
+    opacity: 0.7;
+    margin-bottom: 8px;
+}
+
+header h1 {
+    font-size: 2.4rem;
+    font-weight: 800;
+    line-height: 1.2;
+}
+
+.subtitle {
+    margin-top: 6px;
+    color: var(--gold);
+    font-weight: 600;
+}
+
+.student-card {
+    max-width: 1000px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 14px;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(8px);
+    padding: 20px 25px;
+    border-radius: var(--radius);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.info-box span {
+    display: block;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    opacity: 0.75;
+    margin-bottom: 3px;
+}
+
+.info-box strong {
+    font-size: 0.95rem;
+}
+
+/* ========================
+   FORMULA BOX
+======================== */
+.formula-box {
+    max-width: 1000px;
+    margin: 0 auto 30px;
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 25px 30px;
+    box-shadow: var(--shadow);
+    border-left: 6px solid var(--navy);
+}
+
+.formula-box h2 {
+    font-size: 1.1rem;
+    color: var(--navy);
+    margin-bottom: 10px;
+}
+
+.math-block {
+    text-align: center;
+    font-size: 1.2rem;
+}
+
+/* ========================
+   TABS
+======================== */
+.tabs {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    margin-bottom: 25px;
+}
+
+.tab-btn {
+    padding: 11px 28px;
+    background: var(--white);
+    border: 2px solid #ddd;
+    border-radius: 40px;
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 0.95rem;
+    transition: all 0.25s;
+}
+
+.tab-btn.active,
+.tab-btn:hover {
+    background: var(--navy);
+    color: white;
+    border-color: var(--navy);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 14px rgba(0, 31, 91, 0.18);
+}
+
+/* ========================
+   PROBLEM CARD
+======================== */
+.problem-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 30px;
+    box-shadow: var(--shadow);
+    margin-bottom: 20px;
+}
+
+.problem-card h2 {
+    color: var(--navy);
+    font-size: 1.3rem;
+    margin-bottom: 10px;
+}
+
+.init-info {
+    background: var(--light-blue);
+    padding: 14px 18px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    border-left: 4px solid var(--navy);
+    font-size: 0.98rem;
+}
+
+/* ========================
+   ITERATION STEPS
+======================== */
+.iteration-step {
+    border-left: 3px solid var(--navy);
+    padding: 14px 20px;
+    margin-bottom: 18px;
+    background: #f9fbff;
+    border-radius: 6px;
+    opacity: 0;
+    transform: translateX(-12px);
+    transition: all 0.45s ease;
+}
+
+.iteration-step.visible {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.iter-title {
+    font-weight: 700;
+    color: var(--navy);
+    font-size: 1.05rem;
+    margin-bottom: 8px;
+}
+
+.iter-eval,
+.iter-result {
+    font-size: 0.92rem;
+    color: #333;
+    margin-bottom: 5px;
+}
+
+.iter-formula {
+    background: #eef2ff;
+    padding: 12px 16px;
+    border-radius: 8px;
+    margin-top: 10px;
+    text-align: center;
+}
+
+/* ========================
+   CONTROLS
+======================== */
+.controls {
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+    margin: 25px 0;
+}
+
+.btn {
+    padding: 13px 30px;
+    border: none;
+    border-radius: 40px;
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 1rem;
+    transition: all 0.25s;
+}
+
+.btn-primary {
+    background: var(--navy);
+    color: white;
+}
+
+.btn-primary:hover {
+    background: #003;
+    transform: scale(1.04);
+}
+
+.btn-primary:disabled {
+    background: #aaa;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.btn-reset {
+    background: #e9ecef;
+    color: #555;
+}
+
+.btn-reset:hover {
+    background: #ddd;
+}
+
+/* ========================
+   TABLE
+======================== */
+.table-section {
+    margin: 40px auto 0;
+    max-width: 1000px;
+}
+
+.table-section h2 {
+    color: var(--navy);
+    font-size: 1.4rem;
+    margin-bottom: 16px;
+}
+
+.table-scroll {
+    overflow-x: auto;
+}
+
+.summary-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--white);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+}
+
+.summary-table th {
+    background: var(--navy);
+    color: white;
+    padding: 14px 16px;
+    text-align: center;
+    font-size: 0.9rem;
+}
+
+.summary-table td {
+    padding: 12px 16px;
+    text-align: center;
+    border-bottom: 1px solid #eef;
+    font-size: 0.95rem;
+}
+
+.summary-table tr:last-child td {
+    border-bottom: none;
+}
+
+.summary-table tr:hover td {
+    background: #f0f4ff;
+}
+
+.result-cell {
+    font-weight: 800;
+    color: var(--navy);
+    font-size: 1.05rem;
+}
+
+/* ========================
+   EVIDENCE SECTION
+======================== */
+.evidence-section {
+    margin-top: 60px;
+    max-width: 1000px;
+}
+
+.evidence-section h2 {
+    color: var(--navy);
+    font-size: 1.6rem;
+    margin-bottom: 24px;
+    text-align: center;
+}
+
+.evidence-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 24px;
+}
+
+.evidence-item {
+    background: white;
+    border-radius: var(--radius);
+    padding: 12px;
+    box-shadow: var(--shadow);
+    cursor: zoom-in;
+    transition: transform 0.28s;
+    position: relative;
+    overflow: hidden;
+}
+
+.evidence-item:hover {
+    transform: scale(1.025);
+}
+
+.evidence-item img {
+    width: 100%;
+    height: 380px;
+    object-fit: cover;
+    border-radius: 8px;
+    display: block;
+}
+
+.evidence-caption {
+    text-align: center;
+    padding: 10px 5px 4px;
+    font-weight: 700;
+    color: var(--navy);
+    font-size: 0.9rem;
+}
+
+.zoom-hint {
+    text-align: center;
+    font-size: 0.78rem;
+    color: var(--muted);
+    padding-bottom: 4px;
+}
+
+/* ========================
+   LIGHTBOX
+======================== */
+.overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.88);
+    z-index: 9999;
+    cursor: pointer;
+    animation: fadeIn 0.2s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+.overlay.active {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.lightbox-box {
+    background: white;
+    border-radius: 16px;
+    padding: 16px;
+    max-width: 90vw;
+    max-height: 92vh;
+    text-align: center;
+    cursor: default;
+}
+
+.lightbox-box img {
+    max-width: 100%;
+    max-height: 76vh;
+    border-radius: 8px;
+    display: block;
+    margin: 0 auto;
+}
+
+#lb-caption {
+    margin-top: 10px;
+    font-weight: 700;
+    color: var(--navy);
+}
+
+.lb-close {
+    margin-top: 12px;
+    padding: 8px 22px;
+    background: var(--navy);
+    color: white;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+/* ========================
+   FOOTER
+======================== */
+footer {
+    text-align: center;
+    padding: 40px 20px;
+    color: var(--muted);
+    font-size: 0.88rem;
+    line-height: 1.8;
+}
+
+/* ========================
+   RESPONSIVE
+======================== */
+@media (max-width: 650px) {
+    header h1 {
+        font-size: 1.7rem;
+    }
+
+    .header-text {
+        text-align: center;
+    }
+
+    .header-inner {
+        gap: 16px;
+    }
+
+    .logo-udg {
+        width: 80px;
+        height: 80px;
+    }
+}

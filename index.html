@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Método de la Secante - Métodos Numéricos</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <!-- MathJax para las fórmulas matemáticas -->
+    <script>
+        window.MathJax = {
+            tex: { inlineMath: [['\\(', '\\)'], ['$', '$']], displayMath: [['\\[', '\\]'], ['$$', '$$']] },
+            options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre'] }
+        };
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+</head>
+
+<body>
+
+    <!-- ===================== HEADER / PORTADA ===================== -->
+    <header>
+        <div class="header-inner">
+            <img src="logo_udg_real.png" alt="Logo Universidad de Guadalajara" class="logo-udg">
+            <div class="header-text">
+                <p class="univ-name">Universidad de Guadalajara</p>
+                <p class="campus-name">Centro Universitario de los Valles</p>
+                <h1>Método de la Secante</h1>
+                <p class="subtitle">Métodos Numéricos — Sesión Práctica</p>
+            </div>
+        </div>
+
+        <div class="student-card">
+            <div class="info-box"><span>Alumno</span><strong>Josue Ulises Moron Pasillas</strong></div>
+            <div class="info-box"><span>Código</span><strong>216447684</strong></div>
+            <div class="info-box"><span>Asignatura</span><strong>Métodos Numéricos</strong></div>
+            <div class="info-box"><span>Asesor</span><strong>Cesar Calderón Mayorga</strong></div>
+            <div class="info-box"><span>Ciclo</span><strong>2026-A</strong></div>
+            <div class="info-box"><span>Fecha</span><strong>22 / 02 / 2026</strong></div>
+        </div>
+    </header>
+
+    <!-- ===================== MAIN ===================== -->
+    <main class="container">
+
+        <!-- Formula general -->
+        <section class="formula-box">
+            <h2>Fórmula General del Método de la Secante</h2>
+            <div class="math-block">
+                \[ p_{n+1} = p_n - \frac{f(p_n)(p_n - p_{n-1})}{f(p_n) - f(p_{n-1})} \]
+            </div>
+        </section>
+
+        <!-- Tabs -->
+        <div class="tabs">
+            <button class="tab-btn active" onclick="switchProblem(0)">Problema A</button>
+            <button class="tab-btn" onclick="switchProblem(1)">Problema B</button>
+        </div>
+
+        <!-- Problem container — filled by JS -->
+        <div id="problem-container"></div>
+
+        <!-- Controls -->
+        <div class="controls">
+            <button class="btn btn-primary" id="next-step">&#9654; Siguiente Iteración</button>
+            <button class="btn btn-reset" onclick="resetIterations()">&#8635; Reiniciar</button>
+        </div>
+
+        <!-- Summary Table -->
+        <section class="table-section">
+            <h2>Tabla de Iteraciones</h2>
+            <div class="table-scroll">
+                <table class="summary-table">
+                    <thead>
+                        <tr>
+                            <th>Iteración</th>
+                            <th>p<sub>n-1</sub></th>
+                            <th>p<sub>n</sub></th>
+                            <th>f(p<sub>n-1</sub>)</th>
+                            <th>f(p<sub>n</sub>)</th>
+                            <th>p<sub>n+1</sub> (Resultado)</th>
+                        </tr>
+                    </thead>
+                    <tbody id="table-body"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- ===================== EVIDENCIA ===================== -->
+        <section class="evidence-section">
+            <h2>Evidencia — Desarrollo en Cuaderno</h2>
+            <div class="evidence-grid">
+                <div class="evidence-item"
+                    onclick="openLightbox('notebook_a.png', 'Problema A: f(x) = 2x³ - 11.7x² + 17.7x - 5')">
+                    <img src="notebook_a.png" alt="Cuaderno Problema A">
+                    <div class="evidence-caption">Problema A: f(x) = 2x³ - 11.7x² + 17.7x - 5</div>
+                    <div class="zoom-hint">&#128269; Clic para ampliar</div>
+                </div>
+                <div class="evidence-item" onclick="openLightbox('notebook_b.png', 'Problema B: f(x) = x³ - 2x - 1')">
+                    <img src="notebook_b.png" alt="Cuaderno Problema B">
+                    <div class="evidence-caption">Problema B: f(x) = x³ - 2x - 1</div>
+                    <div class="zoom-hint">&#128269; Clic para ampliar</div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Lightbox overlay -->
+    <div class="overlay" id="overlay" onclick="closeLightbox()">
+        <div class="lightbox-box">
+            <img id="lb-img" src="" alt="">
+            <p id="lb-caption"></p>
+            <button class="lb-close" onclick="closeLightbox()">&#10005; Cerrar</button>
+        </div>
+    </div>
+
+    <!-- ===================== FOOTER ===================== -->
+    <footer>
+        <p>&copy; 2026 &mdash; Universidad de Guadalajara &bull; Centro Universitario de los Valles</p>
+        <p>Desarrollado para la asignatura: Métodos Numéricos &bull; Ciclo 2026-A</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
